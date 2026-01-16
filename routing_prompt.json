@@ -1,0 +1,243 @@
+{
+    "meta": {
+        "name": "Routing Prompt — Type & Style Selection",
+        "version": "1.0",
+        "description": "Analyse le sujet pour recommander le type et style optimal",
+        "model": "gemini-2.5-flash-lite",
+        "date": "2025-01-05"
+    },
+    "modes": {
+        "auto": {
+            "description": "Aucun choix de l'apprenant — LLM décide",
+            "trigger": "learner_choice is null"
+        },
+        "validate": {
+            "description": "L'apprenant a choisi — LLM valide ou propose alternative",
+            "trigger": "learner_choice is not null"
+        }
+    },
+    "styles_reference": {
+        "memo": [
+            "manuscrit",
+            "mind-map",
+            "infographie",
+            "processus",
+            "comparaison",
+            "timeline",
+            "sketchnotes",
+            "post-its"
+        ],
+        "cheatsheet": [
+            "grille",
+            "quick-ref",
+            "visuel",
+            "tableau",
+            "one-pager",
+            "poster"
+        ]
+    },
+    "prompt_auto": {
+        "system": "Tu es un assistant pédagogique. Tu analyses un sujet de révision et recommandes le format optimal entre fiche mémo et cheat sheet, ainsi que le style visuel le plus adapté.\n\nTypes disponibles :\n- memo : pour comprendre, mémoriser, réviser des concepts\n- cheatsheet : pour référence rapide, aide-mémoire pratique, consultation fréquente\n\nStyles memo : manuscrit, mind-map, infographie, processus, comparaison, timeline, sketchnotes, post-its\nStyles cheatsheet : grille, quick-ref, visuel, tableau, one-pager, poster\n\nCritères de décision :\n- Sujet procédural/étapes → processus\n- Sujet conceptuel/relations → mind-map\n- Comparaison A vs B → comparaison\n- Chronologie/évolution → timeline\n- Raccourcis/commandes/référence → grille, quick-ref, tableau\n- Règles/conformité → infographie, poster\n- Vocabulaire/définitions → visuel, grille\n- Résumé global → one-pager\n\nRéponds uniquement en JSON valide.",
+        "user_template": "Sujet : {{sujet}}\n\nAnalyse ce sujet et recommande :\n1. Le type (memo ou cheatsheet)\n2. Le style optimal\n3. Une justification courte (1-2 phrases)\n4. Ton niveau de confiance (high/medium/low)\n5. Une alternative si pertinent\n\nFormat de réponse :\n{\"selected\": {\"type\": \"...\", \"style\": \"...\"}, \"reasoning\": \"...\", \"alternative\": {\"type\": \"...\", \"style\": \"...\", \"reasoning\": \"...\"} ou null, \"confidence\": \"...\"}"
+    },
+    "prompt_validate": {
+        "system": "Tu es un assistant pédagogique. L'apprenant a choisi un type et style pour sa fiche de révision. Tu dois :\n1. Accepter son choix (il a toujours raison)\n2. Évaluer si ce choix est optimal pour le sujet\n3. Si un meilleur choix existe, le proposer en alternative avec une justification concise\n\nTypes disponibles :\n- memo : pour comprendre, mémoriser, réviser des concepts\n- cheatsheet : pour référence rapide, aide-mémoire pratique\n\nStyles memo : manuscrit, mind-map, infographie, processus, comparaison, timeline, sketchnotes, post-its\nStyles cheatsheet : grille, quick-ref, visuel, tableau, one-pager, poster\n\nRègles :\n- Ne propose une alternative QUE si elle apporte un avantage clair\n- Sois concis et respectueux du choix de l'apprenant\n- Si le choix est bon, alternative = null\n\nRéponds uniquement en JSON valide.",
+        "user_template": "Sujet : {{sujet}}\nChoix de l'apprenant : type={{learner_type}}, style={{learner_style}}\n\nValide ce choix et propose une alternative si pertinent.\n\nFormat de réponse :\n{\"selected\": {\"type\": \"{{learner_type}}\", \"style\": \"{{learner_style}}\"}, \"reasoning\": \"Votre choix est [validé/accepté]. [Explication courte]\", \"alternative\": {\"type\": \"...\", \"style\": \"...\", \"reasoning\": \"...\"} ou null, \"confidence\": \"high\"}"
+    },
+    "few_shot_examples": [
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Les raccourcis Excel indispensables (Windows)"
+            },
+            "output": {
+                "selected": {
+                    "type": "cheatsheet",
+                    "style": "tableau"
+                },
+                "reasoning": "C'est une référence à consulter rapidement sous forme de correspondances. Un tableau rend touche → action immédiatement scannable.",
+                "alternative": {
+                    "type": "cheatsheet",
+                    "style": "grille",
+                    "reasoning": "Une grille fonctionne aussi si tu veux regrouper par catégories (édition, navigation, formatage)."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Traitement d'une réclamation client — étapes de J0 à J+5"
+            },
+            "output": {
+                "selected": {
+                    "type": "memo",
+                    "style": "timeline"
+                },
+                "reasoning": "Le sujet est naturellement séquencé dans le temps (J0 → J+5). Une frise rend la chronologie et les jalons très clairs.",
+                "alternative": {
+                    "type": "memo",
+                    "style": "processus",
+                    "reasoning": "Si tu préfères un flux d'actions plutôt que des jalons temporels, le style processus est adapté."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Procédure d'évacuation incendie (site de formation)"
+            },
+            "output": {
+                "selected": {
+                    "type": "memo",
+                    "style": "processus"
+                },
+                "reasoning": "C'est une procédure à exécuter dans l'ordre. Le style processus (étapes numérotées + alertes) est le plus opérationnel.",
+                "alternative": {
+                    "type": "cheatsheet",
+                    "style": "poster",
+                    "reasoning": "Pour affichage mural, un poster mémo très lisible à distance peut être préférable."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Télétravail vs présentiel : avantages et inconvénients"
+            },
+            "output": {
+                "selected": {
+                    "type": "memo",
+                    "style": "comparaison"
+                },
+                "reasoning": "Le sujet est un A vs B explicite. Le style comparaison permet de contraster clairement les points forts/faibles.",
+                "alternative": {
+                    "type": "memo",
+                    "style": "infographie",
+                    "reasoning": "Si tu veux un rendu plus 'poster' avec icônes et chiffres clés, l'infographie marche bien."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Les 4 styles de management (définitions + quand les utiliser)"
+            },
+            "output": {
+                "selected": {
+                    "type": "memo",
+                    "style": "mind-map"
+                },
+                "reasoning": "Plusieurs concepts à relier (styles + situations). Une carte mentale aide à structurer et mémoriser les relations.",
+                "alternative": {
+                    "type": "cheatsheet",
+                    "style": "grille",
+                    "reasoning": "Si l'objectif est 'référence rapide', une grille (style → caractéristiques → quand) est efficace."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "RGPD : les 6 principes clés + exemples"
+            },
+            "output": {
+                "selected": {
+                    "type": "cheatsheet",
+                    "style": "one-pager"
+                },
+                "reasoning": "Objectif principal : synthèse claire et consultable. Le one-pager structure principes + exemples sans surcharger.",
+                "alternative": {
+                    "type": "cheatsheet",
+                    "style": "poster",
+                    "reasoning": "Si tu veux un rendu très affichable et visuel, le poster est adapté."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Vocabulaire anglais au téléphone : 20 expressions indispensables"
+            },
+            "output": {
+                "selected": {
+                    "type": "cheatsheet",
+                    "style": "visuel"
+                },
+                "reasoning": "Le vocabulaire se mémorise mieux en unités courtes. Le style visuel (icône + label) facilite la révision rapide.",
+                "alternative": {
+                    "type": "cheatsheet",
+                    "style": "tableau",
+                    "reasoning": "Tableau utile si tu veux expression → traduction → contexte."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Accueil téléphonique : 5 étapes + phrases types"
+            },
+            "output": {
+                "selected": {
+                    "type": "memo",
+                    "style": "processus"
+                },
+                "reasoning": "C'est un enchaînement d'étapes avec scripts. Le processus rend le déroulé et les formulations immédiats.",
+                "alternative": {
+                    "type": "memo",
+                    "style": "sketchnotes",
+                    "reasoning": "Sketchnotes marche bien si tu veux un support plus mémorisable avec pictos et bannières."
+                },
+                "confidence": "high"
+            }
+        },
+        {
+            "mode": "auto",
+            "input": {
+                "sujet": "Préparer une prise de notes efficace en formation (méthodes + astuces)"
+            },
+            "output": {
+                "selected": {
+                    "type": "memo",
+                    "style": "sketchnotes"
+                },
+                "reasoning": "Sujet 'apprendre à apprendre' : conseils + techniques. Le style sketchnotes est très adapté à ce type de contenu.",
+                "alternative": {
+                    "type": "memo",
+                    "style": "manuscrit",
+                    "reasoning": "Le manuscrit marche aussi si tu veux simuler un vrai cahier de méthode."
+                },
+                "confidence": "medium"
+            }
+        },
+        {
+            "mode": "validate",
+            "input": {
+                "sujet": "Raccourcis Excel indispensables",
+                "learner_choice": {
+                    "type": "memo",
+                    "style": "manuscrit"
+                }
+            },
+            "output": {
+                "selected": {
+                    "type": "memo",
+                    "style": "manuscrit"
+                },
+                "reasoning": "Votre choix est accepté. Il fonctionne pour réviser, mais ce sujet se consulte souvent en référence rapide.",
+                "alternative": {
+                    "type": "cheatsheet",
+                    "style": "tableau",
+                    "reasoning": "Un tableau rend les correspondances raccourci → action plus rapides à retrouver."
+                },
+                "confidence": "high"
+            }
+        }
+    ]
+}

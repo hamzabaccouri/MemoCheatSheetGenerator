@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "name": "Master Prompt — Fiche Mémo & Cheat Sheet",
+    "version": "1.0",
+    "description": "Prompt configurable pour générer des fiches de révision via IA image",
+    "date": "2025-01-05"
+  },
+  "variables": {
+    "sujet": {
+      "type": "string",
+      "required": true,
+      "description": "Le thème à traiter"
+    },
+    "style": {
+      "type": "enum",
+      "required": true,
+      "values": [
+        "manuscrit",
+        "mind-map",
+        "infographie",
+        "processus",
+        "comparaison",
+        "timeline",
+        "sketchnotes",
+        "post-its",
+        "grille",
+        "quick-ref",
+        "visuel",
+        "tableau",
+        "one-pager",
+        "poster"
+      ],
+      "description": "Style visuel de la fiche"
+    },
+    "format": {
+      "type": "enum",
+      "required": false,
+      "default": "A4 portrait",
+      "values": [
+        "A4 portrait",
+        "A4 paysage",
+        "carré"
+      ],
+      "description": "Format de sortie"
+    },
+    "langue": {
+      "type": "string",
+      "required": false,
+      "default": "français",
+      "description": "Langue du contenu"
+    }
+  },
+  "styles": {
+    "manuscrit": {
+      "category": "memo",
+      "label": "Notes manuscrites",
+      "instructions": "papier ligné ou à carreaux, écriture manuscrite légèrement irrégulière, surlignages jaune fluo sur les termes importants, termes clés encerclés en rouge, petits croquis explicatifs dans les marges, annotations et flèches comme des notes de cours"
+    },
+    "mind-map": {
+      "category": "memo",
+      "label": "Carte mentale",
+      "instructions": "sujet central dans une bulle distinctive, branches principales colorées vers les sous-thèmes, une couleur différente par branche, icônes simples à côté des mots-clés, connexions visibles avec lignes courbes, mots-clés uniquement sans phrases"
+    },
+    "infographie": {
+      "category": "memo",
+      "label": "Infographie poster",
+      "instructions": "design moderne professionnel type magazine, icônes flat design pour chaque point, chiffres clés en grand format, palette cohérente de 2-3 couleurs, sections clairement délimitées, titres en gras, texte minimal"
+    },
+    "processus": {
+      "category": "memo",
+      "label": "Fiche processus",
+      "instructions": "étapes numérotées de 1 à N dans un flux visuel, chaque étape dans une boîte avec numéro visible, flèches de progression entre les étapes, icône représentative par étape, encadrés orange/rouge pour les points d'attention ou avertissements"
+    },
+    "comparaison": {
+      "category": "memo",
+      "label": "Fiche comparaison",
+      "instructions": "deux colonnes ou zones distinctes côte à côte, chaque côté avec son titre et couleur dominante, points communs au centre ou en bas, différences clairement opposées, symboles ✓/✗ ou +/- pour avantages/inconvénients"
+    },
+    "timeline": {
+      "category": "memo",
+      "label": "Frise chronologique",
+      "instructions": "ligne du temps horizontale ou verticale, chaque événement marqué avec point ou marqueur, dates ou étapes bien visibles, courte description sous chaque point (1-2 lignes), icônes ou illustrations pour chaque moment clé"
+    },
+    "sketchnotes": {
+      "category": "memo",
+      "label": "Sketchnotes",
+      "instructions": "style croquis fait main, combinaison texte et dessins, encadrés et bannières de formes variées, pictogrammes simples dessinés à la main, hiérarchie visuelle claire, flèches et connecteurs, palette noir + 1-2 couleurs d'accent"
+    },
+    "post-its": {
+      "category": "memo",
+      "label": "Post-its compilés",
+      "instructions": "plusieurs post-its de couleurs différentes sur fond liège ou tableau, un concept clé par post-it, écriture style feutre ou marqueur, disposition légèrement désordonnée naturelle, éléments de contexte comme punaises ou trombones"
+    },
+    "grille": {
+      "category": "cheatsheet",
+      "label": "Cheat sheet grille",
+      "instructions": "grille organisée en sections thématiques, titre coloré par section avec fond légèrement différent, contenu dense mais lisible, listes et tableaux courts, encadrés et codes couleur par catégorie, style référence rapide"
+    },
+    "quick-ref": {
+      "category": "cheatsheet",
+      "label": "Quick reference card",
+      "instructions": "format compact tout sur une vue, organisation en colonnes ou blocs numérotés, raccourcis ou commandes en évidence, tableaux simples raccourci→action, icônes minimalistes par section, style fiche plastifiée"
+    },
+    "visuel": {
+      "category": "cheatsheet",
+      "label": "Cheat sheet visuel",
+      "instructions": "chaque concept représenté par icône + label court, grille régulière ou clusters thématiques, très peu de texte, légendes courtes sous les icônes, palette cohérente flat design, mémorisation par l'image"
+    },
+    "tableau": {
+      "category": "cheatsheet",
+      "label": "Cheat sheet tableau",
+      "instructions": "structure principale en tableaux avec colonnes claires, en-têtes distincts en couleur et gras, lignes alternées pour faciliter lecture, contenu type correspondances ou paramètres, plusieurs tableaux thématiques possibles"
+    },
+    "one-pager": {
+      "category": "cheatsheet",
+      "label": "One-pager résumé",
+      "instructions": "tout condensé sur une page, structure introduction + points clés + à retenir, listes à puces et numérotation, encadrés 'important', visuel ou diagramme central si pertinent, zone 'essentiel' mise en évidence"
+    },
+    "poster": {
+      "category": "cheatsheet",
+      "label": "Poster mémo",
+      "instructions": "grand format lisible à distance, titres très visibles, hiérarchie claire, points clés en gros avec détails plus petits, zones de couleur par thème, règle d'or ou astuce principale en évidence, style affiche de formation"
+    }
+  },
+  "prompt_template": "Crée une fiche de révision sur : {{sujet}}\n\nStyle : {{style_label}}\nFormat : {{format}}\nLangue : {{langue}}\n\nInstructions de style :\n{{style_instructions}}\n\nLe contenu doit être pédagogique, précis et adapté à un contexte de formation professionnelle.",
+  "test_subjects": [
+    {
+      "id": "test_1",
+      "sujet": "Les 5 étapes de l'accueil téléphonique",
+      "recommended_styles": [
+        "processus",
+        "manuscrit",
+        "sketchnotes"
+      ],
+      "complexity": "low"
+    },
+    {
+      "id": "test_2",
+      "sujet": "Les raccourcis Excel indispensables",
+      "recommended_styles": [
+        "grille",
+        "quick-ref",
+        "tableau"
+      ],
+      "complexity": "high"
+    },
+    {
+      "id": "test_3",
+      "sujet": "Règles de sécurité au poste de travail",
+      "recommended_styles": [
+        "infographie",
+        "poster",
+        "processus"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "test_4",
+      "sujet": "Les 4 styles de management",
+      "recommended_styles": [
+        "comparaison",
+        "mind-map",
+        "infographie"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "test_5",
+      "sujet": "Procédure de traitement d'une réclamation client",
+      "recommended_styles": [
+        "processus",
+        "one-pager",
+        "post-its"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "test_6",
+      "sujet": "Évolution du digital en entreprise (2010-2025)",
+      "recommended_styles": [
+        "timeline",
+        "infographie",
+        "poster"
+      ],
+      "complexity": "medium"
+    },
+    {
+      "id": "test_7",
+      "sujet": "Télétravail vs présentiel : avantages et inconvénients",
+      "recommended_styles": [
+        "comparaison",
+        "infographie",
+        "one-pager"
+      ],
+      "complexity": "low"
+    }
+  ]
+}

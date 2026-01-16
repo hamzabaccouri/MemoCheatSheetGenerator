@@ -1,0 +1,240 @@
+[
+  {
+    "text": "Graph 1 — Phase 1 : Décomposition1. Ce qu'on reçoit : un sujet, un profil",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image1.png"
+    ]
+  },
+  {
+    "text": "2. L'IA structure le concept",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image2.png"
+    ]
+  },
+  {
+    "text": "3. Résultat : des briques prêtes à apprendre",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image3.png"
+    ]
+  },
+  {
+    "text": "Stratégie A : Expert humain dans la boucle1. L'IA propose une décomposition",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image4.png"
+    ]
+  },
+  {
+    "text": "2 . Résultat : briques générées",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image5.png"
+    ]
+  },
+  {
+    "text": "3. L'expert évalue (score 1-5)",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image6.png"
+    ]
+  },
+  {
+    "text": "4. On identifie les erreurs",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image7.png"
+    ]
+  },
+  {
+    "text": "5. On ajuste, on recommence → meilleur résultat",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image8.png"
+    ]
+  },
+  {
+    "text": "Stratégie B : LLM juge (boucle automatique)",
+    "images": []
+  },
+  {
+    "text": "L'IA génère",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image9.png"
+    ]
+  },
+  {
+    "text": "Briques produites",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image10.png"
+    ]
+  },
+  {
+    "text": "Une autre IA évalue",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image11.png"
+    ]
+  },
+  {
+    "text": "Score insuffisant → on régénère",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image12.png"
+    ]
+  },
+  {
+    "text": "Score ok → validé (mais sans regard humain)",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image13.png"
+    ]
+  },
+  {
+    "text": "Stratégie C : Conseil multi-LLM",
+    "images": []
+  },
+  {
+    "text": "Un sujet, plusieurs IA",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image14.png"
+    ]
+  },
+  {
+    "text": "4 modèles travaillent en parallèle",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image15.png"
+    ]
+  },
+  {
+    "text": "4 propositions différentes",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image16.png"
+    ]
+  },
+  {
+    "text": "Chacun juge les autres (à l'aveugle)",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image17.png"
+    ]
+  },
+  {
+    "text": "Un arbitre consolide",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image18.png"
+    ]
+  },
+  {
+    "text": "Résultat final (complexe et coûteux)",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image19.png"
+    ]
+  },
+  {
+    "text": "Graph 5 — Comparaison",
+    "images": []
+  },
+  {
+    "text": "Stratégie A : L'expert guide — RECOMMANDÉ",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image20.png"
+    ]
+  },
+  {
+    "text": "Stratégie B : L'IA s'auto-évalue — SECOURS",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image21.png"
+    ]
+  },
+  {
+    "text": "Stratégie C : Plusieurs IA débattent — EXPÉRIMENTAL",
+    "images": [
+      "image22.png"
+    ]
+  },
+  {
+    "text": "Notre priorité : A → B → C",
+    "images": []
+  },
+  {
+    "text": "",
+    "images": [
+      "image23.png"
+    ]
+  }
+]

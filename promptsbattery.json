@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "title": "Bibliothèque de Prompts — Fiche Mémo & Cheat Sheet",
+    "version": "1.0",
+    "description": "Génération de supports de révision visuels via IA",
+    "global_placeholders": [
+      "SUJET",
+      "POINTS_CLES",
+      "NIVEAU",
+      "FORMAT"
+    ]
+  },
+  "categories": [
+    {
+      "category_id": "M",
+      "category_name": "Fiches Mémo / Study Notes",
+      "prompts": [
+        {
+          "id": "M01",
+          "name": "Notes Manuscrites",
+          "template": "Crée une fiche de révision manuscrite sur le sujet : [SUJET]. Style : notes d'étudiant écrites à la main sur papier ligné ou à carreaux. Utilise une police qui imite l'écriture manuscrite, légèrement irrégulière. Surligne les termes importants avec un marqueur jaune fluo. Encercle les dates ou chiffres clés en rouge. Ajoute des petits dessins/croquis dans les marges pour illustrer les concepts. Inclus des flèches et des annotations comme si quelqu'un prenait des notes en cours. Le texte doit être en français. Format : [FORMAT] (A4 portrait par défaut). Ambiance : cahier d'étudiant sérieux mais vivant, pas trop propre."
+        },
+        {
+          "id": "M02",
+          "name": "Carte Mentale (Mind Map)",
+          "template": "Crée une carte mentale visuelle sur le sujet : [SUJET]. Le sujet principal est au centre dans une bulle ou forme distinctive. Les branches principales partent du centre vers les sous-thèmes. Chaque branche a une couleur différente. Utilise des icônes simples à côté des mots-clés. Les connexions entre concepts sont visibles avec des lignes courbes. Texte court : mots-clés uniquement, pas de phrases complètes. Style : professionnel mais coloré, facile à mémoriser. Langue : français. Format : [FORMAT] (A4 paysage recommandé)."
+        },
+        {
+          "id": "M03",
+          "name": "Infographie Poster",
+          "template": "Crée une infographie poster sur le sujet : [SUJET]. Style : infographie moderne, professionnelle, type magazine ou rapport annuel. Structure verticale avec sections clairement délimitées. Utilise des icônes plates (flat design) pour illustrer chaque point. Intègre des chiffres clés en grand format. Palette de couleurs cohérente (2-3 couleurs principales). Titres en gras, sous-titres visibles, texte minimal. Ajoute des éléments graphiques : barres, cercles de pourcentage, pictogrammes. Langue : français. Format : [FORMAT] (A4 portrait recommandé)."
+        },
+        {
+          "id": "M04",
+          "name": "Fiche Processus",
+          "template": "Crée une fiche visuelle de processus sur : [SUJET]. Montre les étapes numérotées de 1 à N dans un flux visuel clair. Chaque étape est dans une boîte ou forme avec un numéro bien visible. Utilise des flèches pour montrer la progression. Ajoute une icône représentative pour chaque étape. Inclus les points d'attention ou avertissements dans des encadrés colorés (orange/rouge). Style : clair, professionnel, type procédure qualité ou mode d'emploi. Langue : français. Format : [FORMAT]."
+        },
+        {
+          "id": "M05",
+          "name": "Fiche Comparaison (A vs B)",
+          "template": "Crée une fiche de comparaison visuelle entre deux concepts liés à : [SUJET]. Structure : deux colonnes côte à côte ou deux zones distinctes. Chaque côté a son titre, sa couleur dominante, ses icônes. Les points communs sont au centre ou en bas. Les différences sont clairement opposées visuellement. Utilise des symboles ✓ et ✗ ou + et - pour les avantages/inconvénients. Style : clair, équilibré, facile à scanner du regard. Langue : français. Format : [FORMAT] (A4 paysage recommandé)."
+        },
+        {
+          "id": "M06",
+          "name": "Frise Chronologique (Timeline)",
+          "template": "Crée une frise chronologique visuelle sur : [SUJET]. Orientation : horizontale ou verticale selon le format. Chaque événement/étape est marqué sur la ligne du temps. Dates ou étapes bien visibles avec points ou marqueurs. Courte description sous chaque point (1-2 lignes max). Utilise des icônes ou petites illustrations pour chaque moment clé. Palette de couleurs progressive ou thématique. Style : éducatif, type manuel scolaire moderne. Langue : français. Format : [FORMAT]."
+        },
+        {
+          "id": "M07",
+          "name": "Sketchnotes",
+          "template": "Crée une page de sketchnotes sur le sujet : [SUJET]. Style : croquis fait main, combinaison de texte et dessins. Utilise des encadrés, bannières, bulles de différentes formes. Les concepts sont illustrés par des pictogrammes simples dessinés à la main. Hiérarchie visuelle : titres plus gros, détails plus petits. Flèches et connecteurs pour lier les idées. Palette limitée : noir + 1 ou 2 couleurs d'accent. Ambiance : carnet de notes créatif, type conférence ou formation. Langue : français. Format : [FORMAT]."
+        },
+        {
+          "id": "M08",
+          "name": "Post-its Compilés",
+          "template": "Crée une composition de post-its sur le sujet : [SUJET]. Plusieurs post-its de couleurs différentes disposés sur un fond (liège, tableau, bureau). Chaque post-it contient UN concept clé ou UNE information importante. Écriture style feutre ou marqueur sur les post-its. Certains post-its peuvent être légèrement de travers pour un effet naturel. Ajoute des éléments de contexte : punaises, trombones, scotch. Style : brainstorming organisé, tableau de travail. Langue : français. Format : [FORMAT] (carré ou A4 paysage)."
+        }
+      ]
+    },
+    {
+      "category_id": "C",
+      "category_name": "Cheat Sheets / Aide-Mémoire",
+      "prompts": [
+        {
+          "id": "C01",
+          "name": "Cheat Sheet Classique (Grille)",
+          "template": "Crée un cheat sheet / aide-mémoire sur : [SUJET]. Structure : grille organisée en sections thématiques. Chaque section a un titre en couleur et un fond légèrement différent. Contenu dense mais lisible : listes, tableaux courts, raccourcis. Police claire et professionnelle, taille adaptée pour tout faire tenir. Utilise des encadrés, lignes de séparation, codes couleur par catégorie. Style : référence rapide type 'tout sur une page'. Niveau : [NIVEAU]. Langue : français. Format : [FORMAT] (A4 portrait ou paysage)."
+        },
+        {
+          "id": "C02",
+          "name": "Quick Reference Card",
+          "template": "Crée une carte de référence rapide sur : [SUJET]. Format compact, tout l'essentiel sur une seule vue. Organisation en colonnes ou en blocs numérotés. Raccourcis, commandes, ou étapes clés en évidence. Utilise des tableaux simples pour les correspondances (ex: touche → action). Icônes minimalistes pour identifier les sections. Style : aide-mémoire à garder sous la main, type fiche plastifiée. Langue : français. Format : [FORMAT]."
+        },
+        {
+          "id": "C03",
+          "name": "Cheat Sheet Visuel (Icônes)",
+          "template": "Crée un cheat sheet visuel sur : [SUJET]. Chaque concept ou commande est représenté par une icône + un label court. Organisation en grille régulière ou en clusters thématiques. Peu de texte : l'icône porte l'information principale. Légendes courtes sous chaque icône. Palette de couleurs cohérente, style flat design. Style : référence visuelle, mémorisation par l'image. Langue : français. Format : [FORMAT]."
+        },
+        {
+          "id": "C04",
+          "name": "Cheat Sheet Tableau",
+          "template": "Crée un cheat sheet sous forme de tableau sur : [SUJET]. Structure principale : tableau(x) avec colonnes claires. En-têtes de colonnes bien distincts (couleur, gras). Lignes alternées pour faciliter la lecture. Contenu : correspondances, équivalences, paramètres, options. Peut inclure plusieurs tableaux thématiques sur la même page. Style : documentation technique, référence structurée. Langue : français. Format : [FORMAT]."
+        },
+        {
+          "id": "C05",
+          "name": "One-Pager Résumé",
+          "template": "Crée un one-pager résumé sur : [SUJET]. Tout le sujet condensé sur une seule page. Structure claire : introduction, points clés, conclusion/à retenir. Utilise des listes à puces, numérotation, encadrés 'important'. Un visuel ou diagramme central si pertinent. Zone 'À retenir' ou 'L'essentiel' mise en évidence. Style : synthèse executive, type brief professionnel. Langue : français. Format : [FORMAT] (A4 portrait)."
+        },
+        {
+          "id": "C06",
+          "name": "Poster Mémo",
+          "template": "Crée un poster mémo à afficher sur : [SUJET]. Grand format visuel, lisible à distance. Titres très visibles, hiérarchie claire. Points clés en gros, détails en plus petit. Utilise des zones de couleur pour séparer les thèmes. Peut inclure un visually prominent 'règle d'or' ou 'astuce principale'. Style : affiche de formation, poster de salle de cours. Langue : français. Format : [FORMAT] (A4 portrait, pensé pour affichage)."
+        }
+      ]
+    },
+    {
+      "category_id": "D",
+      "category_name": "Prompts Spécialisés",
+      "prompts": [
+        {
+          "id": "D01",
+          "name": "Pack Office",
+          "template": "Crée un cheat sheet des raccourcis clavier essentiels pour [SUJET]. Organise par catégorie : navigation, édition, formatage, etc. Format tableau : Raccourci (colonne 1) → Action (colonne 2). Mets en évidence les 10 raccourcis les plus utiles. Inclus les icônes de touches clavier (Ctrl, Alt, Shift, etc.). Style : aide-mémoire professionnel, à imprimer et garder près du clavier. Langue : français. Format : A4 portrait."
+        },
+        {
+          "id": "D02",
+          "name": "Sécurité / Conformité",
+          "template": "Crée une fiche mémo sur les règles de sécurité : [SUJET]. Points de vigilance en rouge/orange. Pictogrammes de sécurité normalisés si pertinent. Structure : Ce qu'il faut faire / Ce qu'il ne faut pas faire. Zone 'En cas d'urgence' bien visible. Style : fiche de sécurité affichable, type consignes obligatoires. Langue : français. Format : A4 portrait."
+        },
+        {
+          "id": "D03",
+          "name": "Soft Skills / Management",
+          "template": "Crée une fiche visuelle sur : [SUJET]. Illustre le concept avec un schéma ou un processus en étapes. Inclus des exemples de formulations ou phrases-clés. Zone 'À faire / À éviter' si pertinent. Style : moderne, professionnel, type formation entreprise. Langue : français. Format : [FORMAT]."
+        },
+        {
+          "id": "D04",
+          "name": "Langues / Vocabulaire",
+          "template": "Crée une fiche de vocabulaire visuelle sur le sujet : [SUJET]. Mots/expressions avec traduction ou définition. Illustrations ou icônes pour aide à la mémorisation. Prononciation ou contexte d'usage si pertinent. Organisation thématique. Style : fiche de langue, type méthode d'apprentissage. Langue : [NIVEAU] avec support français. Format : [FORMAT]."
+        }
+      ]
+    }
+  ],
+  "modifiers": {
+    "format_variants": {
+      "square": "Format : carré (1:1), optimisé pour affichage mobile ou partage social. Adapter la densité d'information : moins de contenu, plus gros.",
+      "landscape": "Format : A4 paysage, adapté pour affichage écran ou impression horizontale. Organiser le contenu en colonnes ou en flux horizontal.",
+      "dark_mode": "Palette : fond sombre (gris foncé ou noir), texte clair, couleurs d'accent vives. Style : moderne, type interface dark mode, reposant pour les yeux."
+    }
+  }
+}

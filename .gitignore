@@ -1,0 +1,66 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Generated outputs (optional - uncomment if you don't want to track)
+# generated_images/
+# gallery_output/
+# gradio_generated_battery/
+# gradio_generated_master/
+# smart_generated/
+
+# Video temp files
+feature_tests/new_feature/_temp_frames/
+feature_tests/new_feature/*.mp4
+feature_tests/manager_video/*.mp4
+
+# Large files
+*.mp4
+*.mp3
+*.docx
+
+# OS files
+.DS_Store
+Thumbs.db
